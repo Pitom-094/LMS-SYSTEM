@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Completion - Faiom learnhub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --secondary-navy: #1e293b;
+            --gold-light: #fef08a;
+            --gold-main: #fbbf24;
+            --gold-dark: #b45309;
+            --silver-light: #f8fafc;
+            --silver-main: #94a3b8;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.94);
+            --cert-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #cbd5e1;
+            background-image: radial-gradient(circle at 50% 50%, #e2e8f0 0%, #94a3b8 100%);
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            padding: 2vw;
+        }
+
+        /* The Main Canvas - Maintains A4 Proportion but scales with screen */
+        .cert-canvas {
+            width: min(95vw, 1100px);
+            aspect-ratio: 1.414 / 1;
+            background: white;
+            position: relative;
+            box-shadow: var(--cert-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 2px;
+            animation: certAppear 0.8s ease-out;
+        }
+
+        @keyframes certAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Ultra-Premium Background (Guilloche + Texture) */
+        .cert-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
+            z-index: 0;
+        }
+
+        .cert-guilloche {
+            position: absolute;
+            inset: 0;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 0c55.23 0 100 44.77 100 100s-44.77 100-100 100S0 155.23 0 100 44.77 0 100 0zm0 10c49.7 0 90 40.3 90 90s-40.3 90-90 90-90-40.3-90-90 40.3-90 90-90zm0 20c38.66 0 70 31.34 70 70s-31.34 70-70 70-70-31.34-70-70 31.34-70 70-70zm0 10c33.14 0 60 26.86 60 60s-26.86 60-60 60-60-26.86-60-60 26.86-60 60-60zm0 10c27.61 0 50 22.39 50 50s-22.39 50-50 50-50-22.39-50-50 22.39-50 50-50z' fill='%2394a3b8' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Layered Picture Frame Border */
+        .outer-frame {
+            position: absolute;
+            inset: 0;
+            border: clamp(10px, 2.5vw, 25px) solid var(--primary-navy);
+            z-index: 5;
+        }
+
+        .inner-frame {
+            position: absolute;
+            inset: clamp(10px, 2.5vw, 25px);
+            border: 2px solid var(--gold-dark);
+            z-index: 6;
+        }
+
+        .inner-frame::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid var(--gold-main);
+        }
+
+        /* Ornate Corner Ornaments (SVG) */
+        .ornament {
+            position: absolute;
+            width: clamp(60px, 12vw, 150px);
+            height: clamp(60px, 12vw, 150px);
+            z-index: 7;
+            fill: var(--gold-main);
+        }
+
+        .ornament-tl {
+            top: 10px;
+            left: 10px;
+        }
+
+        .ornament-tr {
+            top: 10px;
+            right: 10px;
+            transform: rotate(90deg);
+        }
+
+        .ornament-bl {
+            bottom: 10px;
+            left: 10px;
+            transform: rotate(-90deg);
+        }
+
+        .ornament-br {
+            bottom: 10px;
+            right: 10px;
+            transform: rotate(180deg);
+        }
+
+        /* Glass Content Pan */
+        .cert-glass {
+            width: 88%;
+            height: 84%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4% 8%;
+            position: relative;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Typography */
+        .cert-header {
+            text-align: center;
+        }
+
+        .brand-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.7rem, 1.5vw, 1.2rem);
+            letter-spacing: 0.5em;
+            color: var(--secondary-navy);
+            font-weight: 700;
+            margin-bottom: 2%;
+        }
+
+        .title-main {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 6.5vw, 6rem);
+            color: var(--primary-navy);
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            letter-spacing: clamp(5px, 2vw, 25px);
+            margin-bottom: 5px;
+        }
+
+        .title-sub {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.7rem, 1.3vw, 1.4rem);
+            color: var(--gold-dark);
+            letter-spacing: 0.4em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cert-content {
+            text-align: center;
+            width: 100%;
+        }
+
+        .intro-text {
+            font-size: clamp(0.8rem, 1.4vw, 1.4rem);
+            color: var(--secondary-navy);
+            opacity: 0.7;
+            font-variant: small-caps;
+        }
+
+        .student-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 5rem);
+            color: var(--primary-navy);
+            font-style: italic;
+            font-weight: 900;
+            margin: 1.5% 0;
+            padding: 0 4%;
+            border-bottom: 2px double var(--gold-light);
+            display: inline-block;
+            max-width: 95%;
+            word-wrap: break-word;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        .body-text {
+            font-size: clamp(0.75rem, 1.1vw, 1.2rem);
+            line-height: 1.8;
+            max-width: 85%;
+            margin: 1.5% auto;
+            color: var(--secondary-navy);
+            font-weight: 400;
+        }
+
+        .course-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 2.8vw, 3.2rem);
+            color: var(--gold-dark);
+            font-weight: 700;
+            text-transform: capitalize;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Metadata & IDs */
+        .cert-meta {
+            position: absolute;
+            bottom: 3%;
+            left: 5%;
+            right: 5%;
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: clamp(0.5rem, 0.8vw, 0.8rem);
+            color: var(--silver-main);
+            letter-spacing: 1px;
+        }
+
+        /* 3D Gold Seal */
+        /* 3D Gold Seal - Extreme Corner Placement */
+        .seal-cluster {
+            position: absolute;
+            bottom: 1.5%;
+            right: 1.5%;
+            z-index: 30;
+            transform: rotate(-15deg) scale(0.85);
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .seal-cluster:hover {
+            transform: rotate(-5deg) scale(1);
+        }
+
+        .seal-main {
+            width: clamp(90px, 14vw, 160px);
+            height: clamp(90px, 14vw, 160px);
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            border: 5px solid var(--gold-light);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2), 0 0 30px rgba(251, 191, 36, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .seal-main::after {
+            content: "FAIOM ACADEMY";
+            font-family: 'Cinzel', serif;
+            font-size: clamp(8px, 1vw, 16px);
+            font-weight: 900;
+            color: white;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .ribbon {
+            position: absolute;
+            width: clamp(25px, 4vw, 45px);
+            height: clamp(50px, 10vw, 110px);
+            background: #991b1b;
+            top: 60%;
+            left: 50%;
+            z-index: -1;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 88%, 0% 100%);
+        }
+
+        .ribbon-1 {
+            transform: translateX(-150%) rotate(5deg);
+        }
+
+        .ribbon-2 {
+            transform: translateX(50%) rotate(-5deg);
+            background: #7f1d1d;
+        }
+
+        /* Footers & Sigs */
+        .cert-footer {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 5%;
+        }
+
+        .footer-item {
+            width: 30%;
+            text-align: center;
+        }
+
+        .signature {
+            height: clamp(30px, 7vw, 70px);
+            border-bottom: 2px solid var(--primary-navy);
+            margin-bottom: 10px;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 45c30-40 60 20 90-20s60-10 80 10' stroke='%230f172a' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .label {
+            font-size: clamp(0.5rem, 0.9vw, 1rem);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--secondary-navy);
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background: rgba(15, 23, 42, 0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            .controls {
+                display: none;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+                display: block;
+            }
+
+            .cert-canvas {
+                width: 100% !important;
+                max-width: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <button class="btn" onclick="window.print()">Download Premium PDF</button>
+        <button class="btn" onclick="window.close()"
+            style="background: white; color: var(--primary-navy);">Close</button>
+    </div>
+
+    <div class="cert-canvas">
+        <!-- Abstract Background Elements -->
+        <div class="cert-bg"></div>
+        <div class="cert-guilloche"></div>
+
+        <!-- Frame & Ornaments -->
+        <div class="outer-frame"></div>
+        <div class="inner-frame"></div>
+
+        <!-- Corner filigrees -->
+        <svg class="ornament ornament-tl" viewBox="0 0 100 100">
+            <path
+                d="M0,0 C20,0 40,0 60,10 C45,20 40,40 40,60 C30,45 10,40 0,60 L0,0 Z M10,10 C20,10 30,15 35,25 C30,35 25,40 10,40 L10,10 Z" />
+        </svg>
+        <svg class="ornament ornament-tr" viewBox="0 0 100 100">
+            <path
+                d="M0,0 C20,0 40,0 60,10 C45,20 40,40 40,60 C30,45 10,40 0,60 L0,0 Z M10,10 C20,10 30,15 35,25 C30,35 25,40 10,40 L10,10 Z" />
+        </svg>
+        <svg class="ornament ornament-bl" viewBox="0 0 100 100">
+            <path
+                d="M0,0 C20,0 40,0 60,10 C45,20 40,40 40,60 C30,45 10,40 0,60 L0,0 Z M10,10 C20,10 30,15 35,25 C30,35 25,40 10,40 L10,10 Z" />
+        </svg>
+        <svg class="ornament ornament-br" viewBox="0 0 100 100">
+            <path
+                d="M0,0 C20,0 40,0 60,10 C45,20 40,40 40,60 C30,45 10,40 0,60 L0,0 Z M10,10 C20,10 30,15 35,25 C30,35 25,40 10,40 L10,10 Z" />
+        </svg>
+
+        <div class="cert-glass">
+            <div class="cert-header">
+                <div class="brand-text">FAIOM LEARN HUB ACADEMY</div>
+                <h1 class="title-main">Certificate</h1>
+                <p class="title-sub">OF ACADEMIC EXCELLENCE</p>
+            </div>
+
+            <div class="cert-content">
+                <p class="intro-text">This is to officially certify that</p>
+                <div class="student-name" id="userName">Student Full Name</div>
+
+                <p class="body-text">
+                    Has successfully completed all academic requirements, rigorous evaluations, and localized expertise
+                    modules for the advanced course of study in
+                </p>
+
+                <h2 class="course-title" id="courseName">Advanced Programming & Systems Design</h2>
+
+                <p class="body-text">
+                    This credential acknowledges the recipient's dedication to technical mastery,
+                    intellectual growth, and sustained commitment to professional excellence.
+                </p>
+            </div>
+
+            <div class="cert-footer">
+                <div class="footer-item">
+                    <div class="signature"></div>
+                    <div class="label">Academy Provost</div>
+                </div>
+                <!-- Central Authority Signature -->
+                <div class="footer-item">
+                    <div class="signature"
+                        style="background-image: url('data:image/svg+xml,%3Csvg width=%22200%22 height=%2260%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M10 50c15-40 30-45 50-35s40 30 60 30 40-10 60-35l10-10%22 stroke=%22%230f172a%22 stroke-width=%223.5%22 fill=%22none%22/%3E%3C/svg%3E'); border-bottom: 3px double var(--gold-dark);">
+                    </div>
+                    <div class="label" style="color: var(--gold-dark); font-weight: 800;">Official Authority</div>
+                </div>
+                <div class="footer-item">
+                    <div class="signature"></div>
+                    <div class="label">Authorized Registrar</div>
+                </div>
+            </div>
+
+            <div class="seal-cluster">
+                <div class="ribbon ribbon-1"></div>
+                <div class="ribbon ribbon-2"></div>
+                <div class="seal-main"></div>
+            </div>
+
+            <div class="cert-meta">
+                <span id="issueDate">DATE: 00-00-0000</span>
+                <span id="certNum">ID: FAIOM-XXXXXXX-2024</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const certId = params.get('id');
+
+            if (!certId) {
+                alert('Invalid Certificate ID');
+                window.close();
+                return;
+            }
+
+            try {
+                // Check auth
+                const isAuthenticated = await LMS.checkAuth();
+                if (!isAuthenticated) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const response = await API.users.getOneCertificate(certId);
+                const cert = response.data;
+
+                if (cert) {
+                    document.getElementById('userName').textContent = cert.userName;
+                    document.getElementById('courseName').textContent = cert.courseName || (cert.course ? cert.course.title : '---');
+                    document.getElementById('issueDate').textContent = new Date(cert.issueDate).toLocaleDateString();
+                    document.getElementById('certNum').textContent = cert.certificateNumber;
+                }
+            } catch (error) {
+                console.error('Failed to load certificate:', error);
+                alert('Failed to load certificate data');
+            }
+        });
+    </script>
+</body>
+</html>

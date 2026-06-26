@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learner Dashboard - Faiom learnhub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+   
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Faiom learnhub</div>
+            <ul class="navbar-menu">
+                <li><a href="learner-dashboard.html" class="navbar-link active">Dashboard</a></li>
+                <li><a href="#" class="navbar-link" onclick="showBankSetup()">Bank Account</a></li>
+                <li><a href="#" class="navbar-link" id="userBalance">Balance: $0.00</a></li>
+                <li><a href="#" class="navbar-link" id="userName">User</a></li>
+                <li><a href="#" class="navbar-link" onclick="LMS.logout()">Logout</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+               
+                <button class="theme-toggle" onclick="LMS.toggleTheme()" id="themeToggle" title="Toggle Dark Mode"
+                    style="margin-right: 0.5rem;">
+                    <span id="themeIcon">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                        </svg>
+                    </span>
+                </button>
+
+              
+                <div class="notification-wrapper">
+                    <button class="notification-btn" onclick="LMS.toggleNotifications()">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+                        </svg>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="notification-dropdown">
+                        <div class="notification-item">
+                            <h4>Welcome back! 👋</h4>
+                            <p>Check out the new dark mode.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="dashboard-main">
+        <div class="container">
+            
+            <section class="welcome-section animate-slide-up">
+                <h1>Welcome back, <span id="welcomeName">Learner</span>! 👋</h1>
+                <p class="text-secondary">Continue your learning journey and achieve your goals</p>
+            </section>
+
+          
+            <section class="stats-grid">
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(160, 100, 255, 0.2);">
+                        <svg width="32" height="32" fill="var(--primary)" viewBox="0 0 16 16">
+                            <path
+                                d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="enrolledCount">0</h3>
+                        <p>Enrolled Courses</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(100, 200, 255, 0.2);">
+                        <svg width="32" height="32" fill="var(--secondary)" viewBox="0 0 16 16">
+                            <path
+                                d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                            <path
+                                d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(255, 100, 200, 0.2);">
+                        <svg width="32" height="32" fill="var(--accent)" viewBox="0 0 16 16">
+                            <path
+                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="certificatesCount">0</h3>
+                        <p>Certificates</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(72, 187, 120, 0.2);">
+                        <svg width="32" height="32" fill="var(--success)" viewBox="0 0 16 16">
+                            <path
+                                d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718H4zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73l.348.086z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="bankBalance">$0.00</h3>
+                        <p>Bank Balance</p>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="my-courses-section" id="myCoursesSection" style="display: none;">
+                <div class="section-header">
+                    <h2>My Courses</h2>
+                    <p class="text-secondary">Continue where you left off</p>
+                </div>
+                <div class="grid grid-3" id="myCoursesGrid">
+                    <!-- Enrolled courses will be loaded here -->
+                </div>
+            </section>
+
+           
+            <section class="pending-section mb-3xl" id="pendingSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Pending Approval ⏳</h2>
+                    <p class="text-secondary">Courses waiting for instructor validation</p>
+                </div>
+                <div class="grid grid-3" id="pendingCoursesGrid">
+                   
+                </div>
+            </section>
+
+           
+            <section class="available-courses-section">
+                <div class="section-header">
+                    <h2>Available Courses</h2>
+                    <p class="text-secondary">Explore and enroll in new courses</p>
+                </div>
+                <div class="grid grid-3" id="availableCoursesGrid">
+                    
+                </div>
+            </section>
+
+           
+            <section class="certificates-section" id="certificatesSection" style="display: none;">
+                <div class="section-header">
+                    <h2>My Certificates</h2>
+                    <p class="text-secondary">Your achievements and credentials</p>
+                </div>
+                <div class="grid grid-3" id="certificatesGrid">
+                   
+                </div>
+            </section>
+
+          
+            <section class="transactions-section">
+                <div class="section-header flex-between">
+                    <div>
+                        <h2>Transaction History</h2>
+                        <p class="text-secondary">Recent payments and activities</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="transactionsList">
+                       
+                        <div class="text-center p-xl text-tertiary">Loading transactions...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+   
+    <div class="modal-overlay" id="bankSetupModal">
+        <div class="modal">
+            <h2 class="modal-title">Bank Account Setup</h2>
+            <p class="text-secondary mb-lg">Configure your bank account to make purchases</p>
+
+            <form id="bankSetupForm" onsubmit="handleBankSetup(event)">
+                <div class="form-group">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" class="form-input" id="accountNumber" placeholder="Enter account number"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Secret PIN</label>
+                    <input type="password" class="form-input" id="secretPin" placeholder="Enter secret PIN" required>
+                </div>
+
+                <div class="flex gap-md mt-lg">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        Setup Account
+                    </button>
+                    <button type="button" class="btn btn-ghost" onclick="LMS.closeModal('bankSetupModal')">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <h2 class="modal-title">Purchase Course</h2>
+            <div id="purchaseContent">
+                
+            </div>
+        </div>
+    </div>
+
+  
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="components.js"></script>
+    <script>
+      
+        window.addEventListener('DOMContentLoaded', async () => {
+           
+            const isAuthenticated = await LMS.checkAuth();
+            if (!isAuthenticated || LMS.AppState.userRole !== 'learner') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadDashboard();
+        });
+
+        async function loadDashboard() {
+            const user = LMS.AppState.currentUser;
+
+           
+            document.getElementById('welcomeName').textContent = user.name || user.username;
+            document.getElementById('userName').textContent = user.name || user.username;
+
+           
+            const bankInfo = await LMS.getBankInfo();
+            if (bankInfo) {
+                document.getElementById('userBalance').textContent = `Balance: ${LMS.formatCurrency(bankInfo.balance)}`;
+                document.getElementById('bankBalance').textContent = LMS.formatCurrency(bankInfo.balance);
+            } else {
+               
+                setTimeout(() => {
+                    LMS.showToast('Please set up your bank account to purchase courses', 'info');
+                }, 1000);
+            }
+
+            
+            await Promise.all([
+                loadMyCourses(),
+                loadPendingCourses(),
+                loadAvailableCourses(),
+                loadCertificates(),
+                loadTransactions(),
+                updateStats()
+            ]);
+        }
+
+        async function loadPendingCourses() {
+            try {
+                const response = await API.payments.getHistory();
+                const transactions = response.data || [];
+
+                
+                const pendingTransactions = transactions.filter(t => t.status === 'pending_validation');
+
+                const pendingSection = document.getElementById('pendingSection');
+                const pendingGrid = document.getElementById('pendingCoursesGrid');
+
+                if (pendingTransactions.length > 0) {
+                    pendingSection.style.display = 'block';
+                    pendingGrid.innerHTML = pendingTransactions.map(t => {
+                        const course = t.course;
+                        
+                        return `
+                           <div class="card course-card">
+                             <div class="course-thumbnail" style="filter: grayscale(1);">
+                               <img src="${course.thumbnail || 'https://via.placeholder.com/300'}" alt="${course.title}" />
+                               <span class="badge badge-warning course-level">Pending Validation</span>
+                             </div>
+                             <div class="course-content">
+                               <h3 class="course-title">${course.title}</h3>
+                               <p class="text-secondary text-sm mb-md">Payment of ${LMS.formatCurrency(t.amount)} is held securely.</p>
+                               <div class="course-footer">
+                                 <button class="btn btn-ghost btn-sm" disabled style="width: 100%; cursor: not-allowed;">
+                                   Waiting for Instructor
+                                 </button>
+                               </div>
+                             </div>
+                           </div>
+                         `;
+                    }).join('');
+                } else {
+                    pendingSection.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Failed to load pending courses:', error);
+            }
+        }
+
+        async function loadMyCourses() {
+            const enrolledCourses = await LMS.getEnrolledCourses();
+            const myCoursesGrid = document.getElementById('myCoursesGrid');
+            const myCoursesSection = document.getElementById('myCoursesSection');
+
+            if (enrolledCourses.length > 0) {
+                myCoursesSection.style.display = 'block';
+                myCoursesGrid.innerHTML = enrolledCourses.map(course =>
+                    createCourseCard(course, true)
+                ).join('');
+            } else {
+                myCoursesSection.style.display = 'none';
+            }
+        }
+
+        async function loadAvailableCourses() {
+            try {
+                const response = await API.courses.getAll();
+                const allCourses = response.data || [];
+
+                const enrolledCourses = await LMS.getEnrolledCourses();
+                const enrolledIds = enrolledCourses.map(c => (c._id || c).toString());
+
+                
+                const historyRes = await API.payments.getHistory();
+                const transactions = historyRes.data || [];
+                const pendingIds = transactions
+                    .filter(t => t.status === 'pending_validation' && t.course)
+                    .map(t => (t.course._id || t.course).toString());
+
+                const availableCourses = allCourses.filter(c =>
+                    !enrolledIds.includes((c._id || c).toString()) &&
+                    !pendingIds.includes((c._id || c).toString())
+                );
+
+                const availableCoursesGrid = document.getElementById('availableCoursesGrid');
+                availableCoursesGrid.innerHTML = availableCourses.map(course =>
+                    createCourseCard(course, true)
+                ).join('');
+            } catch (error) {
+                console.error('Failed to load available courses:', error);
+            }
+        }
+
+        async function loadCertificates() {
+            const certificates = await LMS.getCertificates();
+            const certificatesGrid = document.getElementById('certificatesGrid');
+            const certificatesSection = document.getElementById('certificatesSection');
+
+            if (certificates.length > 0) {
+                certificatesSection.style.display = 'block';
+                certificatesGrid.innerHTML = certificates.map(cert =>
+                    createCertificateCard(cert)
+                ).join('');
+            }
+        }
+
+        async function loadTransactions() {
+            try {
+                const response = await API.payments.getHistory();
+                const transactions = response.data || [];
+                const list = document.getElementById('transactionsList');
+
+                if (transactions.length > 0) {
+                    list.innerHTML = transactions.map(t => createTransactionItem(t)).join('');
+                } else {
+                    list.innerHTML = '<div class="text-center p-xl text-tertiary">No transactions yet</div>';
+                }
+            } catch (error) {
+                console.error('Failed to load transactions:', error);
+                document.getElementById('transactionsList').innerHTML = '<div class="text-center p-xl text-error">Failed to load transactions</div>';
+            }
+        }
+
+        async function updateStats() {
+            const [enrolledCourses, certificates] = await Promise.all([
+                LMS.getEnrolledCourses(),
+                LMS.getCertificates()
+            ]);
+
+            document.getElementById('enrolledCount').textContent = enrolledCourses.length;
+            document.getElementById('completedCount').textContent = certificates.length;
+            document.getElementById('certificatesCount').textContent = certificates.length;
+        }
+
+        async function handleCourseAction(courseId) {
+            if (LMS.isEnrolled(courseId)) {
+                
+                window.location.href = `course-detail.html?id=${courseId}`;
+            } else {
+               
+                await showPurchaseModal(courseId);
+            }
+        }
+
+        async function showBankSetup() {
+            const bankInfo = await LMS.getBankInfo();
+            if (bankInfo && bankInfo.accountNumber) {
+                LMS.showToast(`Account: ${bankInfo.accountNumber} | Balance: ${LMS.formatCurrency(bankInfo.balance)}`, 'info');
+            } else {
+                LMS.openModal('bankSetupModal');
+            }
+        }
+
+        async function handleBankSetup(event) {
+            event.preventDefault();
+
+            const accountNumber = document.getElementById('accountNumber').value;
+            const secret = document.getElementById('secretPin').value;
+
+            const result = await LMS.setupBankAccount(accountNumber, secret);
+
+            if (result.success) {
+                LMS.showToast(result.message, 'success');
+                LMS.closeModal('bankSetupModal');
+                await loadDashboard();
+            } else {
+                LMS.showToast(result.message, 'error');
+            }
+        }
+
+        async function showPurchaseModal(courseId) {
+            const course = await LMS.getCourseById(courseId);
+            const bankInfo = await LMS.getBankInfo();
+
+            if (!bankInfo) {
+                LMS.showToast('Please set up your bank account first', 'error');
+                LMS.openModal('bankSetupModal');
+                return;
+            }
+
+            const purchaseContent = document.getElementById('purchaseContent');
+            purchaseContent.innerHTML = `
+        <div class="purchase-details">
+          <img src="${course.thumbnail}" alt="${course.title}" style="width: 100%; border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+          <h3>${course.title}</h3>
+          <p class="text-secondary">By ${course.instructorName || course.instructor}</p>
+          <div class="purchase-info">
+            <div class="flex-between mb-md">
+              <span>Course Price:</span>
+              <strong>${LMS.formatCurrency(course.price)}</strong>
+            </div>
+            <div class="flex-between mb-md">
+              <span>Your Balance:</span>
+              <strong>${LMS.formatCurrency(bankInfo.balance)}</strong>
+            </div>
+          </div>
+          
+          <form onsubmit="handlePurchase(event, '${courseId}', ${course.price})">
+            <div class="form-group">
+              <label class="form-label">Enter Secret PIN to confirm</label>
+              <input type="password" class="form-input" id="purchasePin" placeholder="Enter PIN" required>
+            </div>
+            
+            <div class="flex gap-md mt-lg">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">
+                Confirm Purchase
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="LMS.closeModal('purchaseModal')">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+            LMS.openModal('purchaseModal');
+        }
+
+        async function handlePurchase(event, courseId, amount) {
+            event.preventDefault();
+
+            const pin = document.getElementById('purchasePin').value;
+            const result = await LMS.processPayment(courseId, pin);
+
+            if (result.success) {
+                LMS.showToast('Course purchased successfully!', 'success');
+                LMS.closeModal('purchaseModal');
+                await loadDashboard();
+            } else {
+                LMS.showToast(result.message, 'error');
+            }
+        }
+
+        function downloadCertificate(certId) {
+            window.open(`certificate-view.html?id=${certId}`, '_blank');
+        }
+    </script>
+
+    <style>
+        .dashboard-main {
+            padding: var(--space-2xl) 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .welcome-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .welcome-section h1 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-sm);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            padding: var(--space-xl);
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            flex-shrink: 0;
+        }
+
+        .stat-content h3 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-content p {
+            font-size: var(--font-size-sm);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        .section-header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header h2 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-sm);
+        }
+
+        .my-courses-section,
+        .available-courses-section,
+        .certificates-section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .purchase-details {
+            text-align: center;
+        }
+
+        .purchase-info {
+            background: var(--surface-light);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-lg) 0;
+        }
+    </style>
+</body>
+
+</html>

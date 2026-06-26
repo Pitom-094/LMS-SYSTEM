@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard - Faiom learnhub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+   
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Faiom learnhub - Instructor</div>
+            <ul class="navbar-menu">
+                <li><a href="instructor-dashboard.html" class="navbar-link active">Dashboard</a></li>
+                <li><a href="#" class="navbar-link" id="userBalance">Balance: $0.00</a></li>
+                <li><a href="#" class="navbar-link" id="userName">Instructor</a></li>
+                <li><a href="#" class="navbar-link" onclick="LMS.logout()">Logout</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+               
+                <button class="theme-toggle" onclick="LMS.toggleTheme()" id="themeToggle" title="Toggle Dark Mode"
+                    style="margin-right: 0.5rem;">
+                    <span id="themeIcon">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                        </svg>
+                    </span>
+                </button>
+
+               
+                <div class="notification-wrapper">
+                    <button class="notification-btn" onclick="LMS.toggleNotifications()">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+                        </svg>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="notification-dropdown">
+                        <div class="notification-item">
+                            <h4>New Sale! 💰</h4>
+                            <p>You sold a course just now.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <main class="dashboard-main">
+        <div class="container">
+           
+            <section class="welcome-section animate-slide-up">
+                <h1>Instructor Dashboard 👨‍🏫</h1>
+                <p class="text-secondary">Manage your courses and track your earnings</p>
+            </section>
+
+           
+            <section class="stats-grid">
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(160, 100, 255, 0.2);">
+                        <svg width="32" height="32" fill="var(--primary)" viewBox="0 0 16 16">
+                            <path
+                                d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="coursesCount">0</h3>
+                        <p>My Courses</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(100, 200, 255, 0.2);">
+                        <svg width="32" height="32" fill="var(--secondary)" viewBox="0 0 16 16">
+                            <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                            <path fill-rule="evenodd"
+                                d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z" />
+                            <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="studentsCount">0</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(72, 187, 120, 0.2);">
+                        <svg width="32" height="32" fill="var(--success)" viewBox="0 0 16 16">
+                            <path
+                                d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718H4zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73l.348.086z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalEarnings">$0.00</h3>
+                        <p>Total Earnings</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card animate-slide-up">
+                    <div class="stat-icon" style="background: rgba(255, 100, 200, 0.2);">
+                        <svg width="32" height="32" fill="var(--accent)" viewBox="0 0 16 16">
+                            <path
+                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="avgRating">4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </section>
+
+          
+            <section class="upload-section">
+                <div class="card">
+                    <div class="flex-between mb-lg">
+                        <div>
+                            <h2>Upload New Course</h2>
+                            <p class="text-secondary">Create and publish a new course to earn</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showUploadModal()">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+                            </svg>
+                            Upload Course
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="validations-section mb-3xl">
+                <div class="card">
+                    <h2 class="mb-lg">Pending Standard Validations ⏳</h2>
+                    <p class="text-secondary mb-md">Approve student payments to release funds and grant access.</p>
+                    <div id="validationsContainer">
+                        <!-- Pending transactions loaded here -->
+                        <div class="text-center p-xl">Loading pending validations...</div>
+                    </div>
+                </div>
+            </section>
+
+           
+            <section class="my-courses-section">
+                <h2>My Courses</h2>
+                <div class="grid grid-3" id="instructorCoursesGrid">
+                   
+                </div>
+            </section>
+
+           
+            <section class="earnings-section">
+                <div class="card">
+                    <h2 class="mb-lg">Earnings History</h2>
+                    <div id="earningsContainer">
+                        <div class="transaction-item">
+                            <div class="transaction-icon credit">💰</div>
+                            <div class="transaction-info">
+                                <h4>Course Upload Payment</h4>
+                                <p>Web Development Masterclass</p>
+                            </div>
+                            <div class="transaction-amount credit">+$500.00</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon credit">💰</div>
+                            <div class="transaction-info">
+                                <h4>Course Sale Commission</h4>
+                                <p>Mobile App Development</p>
+                            </div>
+                            <div class="transaction-amount credit">+$149.99</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+  
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal" style="max-width: 600px;">
+            <h2 class="modal-title">Upload New Course</h2>
+            <p class="text-secondary mb-lg">Fill in the course details and materials</p>
+
+            <form id="uploadForm" onsubmit="handleCourseUpload(event)">
+                <div class="form-group">
+                    <label class="form-label">Course Title</label>
+                    <input type="text" class="form-input" id="courseTitle" placeholder="e.g., Advanced JavaScript"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" id="courseDescription" placeholder="Describe your course..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Price (৳)</label>
+                    <input type="number" class="form-input" id="coursePrice" placeholder="5,000" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" class="form-input" id="courseDuration" placeholder="e.g., 12 weeks" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Level</label>
+                    <select class="form-select" id="courseLevel" required>
+                        <option value="">Select level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Course Materials</label>
+                    <div class="material-type-selector">
+                        <button type="button" class="type-btn" onclick="openMaterialForm('video')">📹 Video</button>
+                        <button type="button" class="type-btn" onclick="openMaterialForm('audio')">🎙️ Audio</button>
+                        <button type="button" class="type-btn" onclick="openMaterialForm('pdf')">📄 PDF</button>
+                        <button type="button" class="type-btn" onclick="openMaterialForm('text')">✍️ Text</button>
+                        <button type="button" class="type-btn" onclick="openMaterialForm('mcq')">❓ Quiz</button>
+                    </div>
+
+               
+                    <div id="materialForm" class="material-form-container card" style="display: none;">
+                        <h4 id="materialFormTitle">Add Material</h4>
+                        <div id="materialFormFields"></div>
+                        <div class="flex gap-sm mt-md">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentMaterial()">Add to
+                                Course</button>
+                            <button type="button" class="btn btn-ghost btn-sm"
+                                onclick="closeMaterialForm()">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div id="materialsPreview" class="mt-md">
+                       
+                    </div>
+                </div>
+
+                <div class="flex gap-md mt-lg">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        Upload & Publish
+                    </button>
+                    <button type="button" class="btn btn-ghost" onclick="LMS.closeModal('uploadModal')">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+  
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="components.js"></script>
+    <script>
+       
+        window.onerror = function (msg, url, lineNo, columnNo, error) {
+            console.error(`🚨 JS ERROR: ${msg} \nAt: ${url}:${lineNo}:${columnNo}`, error);
+            return false;
+        };
+
+        window.onunhandledrejection = function (event) {
+            console.error(`🚨 UNHANDLED PROMISE REJECTION: ${event.reason}`);
+        };
+
+        
+        let uploadedMaterials = [];
+
+       
+        function showUploadModal() {
+            try {
+                console.log('[DEBUG] Opening Upload Modal...');
+                
+                const form = document.getElementById('uploadForm');
+                if (!form) throw new Error('uploadForm not found in DOM');
+
+                form.reset();
+                uploadedMaterials = [];
+                updateMaterialsPreview();
+                closeMaterialForm();
+
+                
+                if (typeof LMS === 'undefined') throw new Error('LMS global object not found');
+                LMS.openModal('uploadModal');
+                console.log('[DEBUG] Modal opened successfully');
+            } catch (err) {
+                console.error('[CRITICAL] showUploadModal failed:', err);
+                LMS.showToast(`Failed to open modal: ${err.message}`, 'error');
+            }
+        }
+
+        function closeMaterialForm() {
+            const form = document.getElementById('materialForm');
+            if (form) form.style.display = 'none';
+            const fields = document.getElementById('materialFormFields');
+            if (fields) fields.innerHTML = '';
+        }
+
+       
+        window.addEventListener('DOMContentLoaded', async () => {
+            console.log('[DEBUG] DOMContentLoaded - Initializing Dashboard...');
+            try {
+               
+                if (typeof LMS === 'undefined') throw new Error('LMS dependency missing');
+
+                const isAuthenticated = await LMS.checkAuth();
+                if (!isAuthenticated || LMS.AppState.userRole !== 'instructor') {
+                    console.warn('[AUTH] Not authorized as instructor. Redirecting...');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                await loadInstructorDashboard();
+                console.log('[DEBUG] Dashboard initialized successfully');
+            } catch (err) {
+                console.error('[CRITICAL] Dashboard Initialization Failed:', err);
+                LMS.showToast(`Dashboard failed to load: ${err.message}`, 'error');
+            }
+        });
+
+        async function loadInstructorDashboard() {
+            const user = LMS.AppState.currentUser;
+            document.getElementById('userName').textContent = user.name || user.username;
+
+            try {
+                
+                const response = await API.courses.getAll();
+                const allCourses = response.data || [];
+
+                const currentUserId = (user._id || user.id || '').toString();
+
+                const instructorCourses = allCourses.filter(c => {
+                    if (!c.instructor) return false;
+                    const instructorId = (c.instructor._id || c.instructor).toString();
+                    return instructorId === currentUserId;
+                });
+
+               
+                document.getElementById('coursesCount').textContent = instructorCourses.length;
+
+                const totalStudents = instructorCourses.reduce((sum, course) => sum + (course.enrolled || 0), 0);
+                document.getElementById('studentsCount').textContent = totalStudents.toLocaleString();
+
+                const totalEarnings = instructorCourses.reduce((sum, course) => sum + ((course.price || 0) * (course.enrolled || 0) * 0.7), 0);
+                document.getElementById('totalEarnings').textContent = LMS.formatCurrency(totalEarnings);
+
+                const ratedCourses = instructorCourses.filter(c => (c.rating || 0) > 0);
+                const avgRating = ratedCourses.length > 0
+                    ? ratedCourses.reduce((sum, course) => sum + course.rating, 0) / ratedCourses.length
+                    : 0;
+                document.getElementById('avgRating').textContent = avgRating.toFixed(1);
+
+            
+                const bankInfo = await LMS.getBankInfo();
+                if (bankInfo) {
+                    document.getElementById('userBalance').textContent = `Balance: ${LMS.formatCurrency(bankInfo.balance)}`;
+                }
+
+                
+                await Promise.all([
+                    loadInstructorCourses(instructorCourses),
+                    loadEarningsHistory(),
+                    loadPendingValidations()
+                ]);
+            } catch (error) {
+                console.error('Failed to load instructor dashboard:', error);
+                LMS.showToast('Failed to load dashboard data', 'error');
+            }
+        }
+
+        async function loadPendingValidations() {
+            try {
+               
+                const response = await API.payments.getInstructorHistory();
+                const allTransactions = response.data || [];
+
+                
+                const pending = allTransactions.filter(t => t.status === 'pending_validation');
+                const container = document.getElementById('validationsContainer');
+
+                if (pending.length > 0) {
+                    container.innerHTML = pending.map(t => {
+                        const buyerName = t.user ? (t.user.name || t.user.username) : 'Learner';
+                        return `
+                        <div class="transaction-item" style="border-left: 4px solid var(--warning);">
+                            <div class="transaction-icon" style="background: rgba(255, 193, 7, 0.2); color: var(--warning);">⚠️</div>
+                            <div class="transaction-info">
+                                <h4>Enrollment Request: ${t.course ? t.course.title : 'Unknown Course'}</h4>
+                                <p>Student: <strong>${buyerName}</strong> • Amount: ${LMS.formatCurrency(t.amount)}</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="validateTransaction('${t._id}')">
+                                Validate & Accept Funds
+                            </button>
+                        </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p class="text-tertiary text-center">No pending validations.</p>';
+                }
+            } catch (error) {
+                console.error('Failed to load validations:', error);
+                document.getElementById('validationsContainer').innerHTML = '<p class="text-error">Error loading validations</p>';
+            }
+        }
+
+        async function validateTransaction(transactionId) {
+            if (!confirm('Approve this transaction? Funds will be transferred to your account.')) return;
+
+            try {
+                
+                const res = await API.payments.validate(transactionId);
+
+                if (res.success) {
+                    LMS.showToast('Transaction approved! Funds received. 💰', 'success');
+                   
+                    loadInstructorDashboard();
+                } else {
+                    LMS.showToast(res.message || 'Validation failed', 'error');
+                }
+            } catch (error) {
+                console.error('Validation error:', error);
+               
+                LMS.showToast(error.message || 'Server error during validation', 'error');
+            }
+        }
+
+        function loadInstructorCourses(courses) {
+            const grid = document.getElementById('instructorCoursesGrid');
+
+            if (courses.length === 0) {
+                grid.innerHTML = '<p class="text-secondary">No courses yet. Upload your first course!</p>';
+                return;
+            }
+
+            grid.innerHTML = courses.map(course => {
+                return `
+          <div class="card course-card animate-slide-up">
+            <div class="course-thumbnail">
+              <img src="${course.thumbnail}" alt="${course.title}" />
+              <span class="badge badge-success course-level">Published</span>
+            </div>
+            <div class="course-content">
+              <h3 class="course-title">${course.title}</h3>
+              <p class="course-description">${course.description}</p>
+              
+              <div class="course-meta">
+                <div class="meta-item">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                  </svg>
+                  <span>${(course.enrolled || 0).toLocaleString()}</span>
+                </div>
+                <div class="meta-item">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                  </svg>
+                  <span>${course.rating}</span>
+                </div>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">${LMS.formatCurrency(course.price)}</div>
+                <span class="text-success">+${LMS.formatCurrency(course.price * 0.7)} earned</span>
+              </div>
+            </div>
+          </div>
+        `;
+            }).join('');
+        }
+        async function loadEarningsHistory() {
+            try {
+                const response = await API.payments.getInstructorHistory();
+                const transactions = response.data || [];
+                const container = document.getElementById('earningsContainer');
+
+                if (transactions.length > 0) {
+                    container.innerHTML = transactions.map(t => {
+                     
+                        const buyerName = t.user ? (t.user.name || t.user.username) : 'Learner';
+                        const amount = t.amount * 0.7; 
+                        return `
+                <div class="transaction-item">
+                  <div class="transaction-icon credit">💰</div>
+                  <div class="transaction-info">
+                    <h4>Course Sale: ${t.course ? t.course.title : 'Deleted Course'}</h4>
+                    <p>Sold to ${buyerName} on ${new Date(t.createdAt).toLocaleDateString()}</p>
+                  </div>
+                  <div class="transaction-amount credit">+${LMS.formatCurrency(amount)}</div>
+                </div>
+              `;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<div class="text-center p-xl text-tertiary">No sales history yet</div>';
+                }
+            } catch (error) {
+                console.error('Failed to load earnings history:', error);
+                document.getElementById('earningsContainer').innerHTML = '<div class="text-center p-xl text-error">Failed to load earnings</div>';
+            }
+        }
+        let currentMaterialType = null;
+
+        function openMaterialForm(type) {
+            currentMaterialType = type;
+            const container = document.getElementById('materialForm');
+            const fields = document.getElementById('materialFormFields');
+            const title = document.getElementById('materialFormTitle');
+
+            container.style.display = 'block';
+            title.textContent = `Add ${type.toUpperCase()} Material`;
+
+            let html = `
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="matTitle" placeholder="Material title" required>
+                </div>
+            `;
+
+            if (type === 'text') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Content</label>
+                        <textarea class="form-textarea" id="matContent" placeholder="Enter text content..." required></textarea>
+                    </div>
+                `;
+            } else if (type === 'mcq') {
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Number of Questions</label>
+                        <input type="number" class="form-input" id="matQuestions" value="5" required>
+                    </div>
+                `;
+            } else {
+               
+                html += `
+                    <div class="form-group">
+                        <label class="form-label">Upload File (Max 100MB)</label>
+                        <input type="file" class="form-input" id="matFile" accept="${getFileAccept(type)}" required>
+                        <div id="uploadProgress" class="progress mt-sm" style="display: none; height: 5px;">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Duration/Subtitle (Optional)</label>
+                        <input type="text" class="form-input" id="matDuration" placeholder="e.g. 15:30">
+                    </div>
+                `;
+            }
+
+            fields.innerHTML = html;
+        }
+
+        function getFileAccept(type) {
+            switch (type) {
+                case 'video': return 'video/*';
+                case 'audio': return 'audio/*';
+                case 'pdf': return 'application/pdf';
+                default: return '*/*';
+            }
+        }
+
+        async function saveCurrentMaterial() {
+            const title = document.getElementById('matTitle').value;
+            if (!title) return LMS.showToast('Please enter a title', 'error');
+
+            const material = {
+                type: currentMaterialType,
+                title: title,
+                id: Date.now()
+            };
+
+            try {
+                if (currentMaterialType === 'text') {
+                    material.content = document.getElementById('matContent').value;
+                } else if (currentMaterialType === 'mcq') {
+                    material.questions = parseInt(document.getElementById('matQuestions').value);
+                } else {
+                    const fileInput = document.getElementById('matFile');
+                    if (!fileInput.files[0]) return LMS.showToast('Please select a file', 'error');
+
+                    const formData = new FormData();
+                    formData.append('material', fileInput.files[0]);
+
+                    document.getElementById('uploadProgress').style.display = 'block';
+                    const progressBar = document.querySelector('#uploadProgress .progress-bar');
+                    progressBar.style.width = '50%'; // Simplified progress
+
+                    const result = await API.upload.file(formData);
+                    if (result.success) {
+                        material.url = result.data.url;
+                        material.duration = document.getElementById('matDuration').value;
+                    } else {
+                        throw new Error(result.message);
+                    }
+                }
+
+                uploadedMaterials.push(material);
+                updateMaterialsPreview();
+                closeMaterialForm();
+                LMS.showToast('Material added to list!', 'success');
+            } catch (error) {
+                console.error('Material save error:', error);
+                LMS.showToast(error.message || 'Failed to process material', 'error');
+            }
+        }
+
+        
+
+        function updateMaterialsPreview() {
+            const preview = document.getElementById('materialsPreview');
+
+            if (uploadedMaterials.length === 0) {
+                preview.innerHTML = '<p class="text-tertiary">No materials added yet</p>';
+                return;
+            }
+
+            preview.innerHTML = uploadedMaterials.map(m => `
+                <div class="material-preview-item">
+                    <span class="material-type-icon">${getTypeEmoji(m.type)}</span>
+                    <div class="flex-1">
+                        <h5 class="mb-none">${m.title}</h5>
+                        <small class="text-tertiary">${m.type.toUpperCase()} ${m.url ? '• Uploaded' : ''}</small>
+                    </div>
+                    <button type="button" class="btn-remove" onclick="removeMaterial(${m.id})">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function getTypeEmoji(type) {
+            const emojis = { video: '📹', audio: '🎙️', pdf: '📄', text: '✍️', mcq: '❓' };
+            return emojis[type] || '📎';
+        }
+
+        function removeMaterial(id) {
+            uploadedMaterials = uploadedMaterials.filter(m => m.id !== id);
+            updateMaterialsPreview();
+        }
+
+        async function handleCourseUpload(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('courseTitle').value;
+            const description = document.getElementById('courseDescription').value;
+            const price = parseFloat(document.getElementById('coursePrice').value);
+            const duration = document.getElementById('courseDuration').value;
+            const level = document.getElementById('courseLevel').value;
+
+            if (uploadedMaterials.length === 0) {
+                LMS.showToast('Please add at least one material', 'error');
+                return;
+            }
+
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Publishing...';
+            btn.disabled = true;
+
+            try {
+                const response = await API.courses.create({
+                    title,
+                    description,
+                    price,
+                    duration,
+                    level,
+                    materials: uploadedMaterials
+                });
+
+                if (response.success) {
+                    LMS.showToast('Course published successfully! 🚀', 'success');
+                    LMS.closeModal('uploadModal');
+                    setTimeout(() => loadInstructorDashboard(), 500);
+                } else {
+                    LMS.showToast(response.message || 'Upload failed', 'error');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                LMS.showToast('Server error during upload', 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+    </script>
+
+    <style>
+        .material-type-selector {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-md);
+        }
+
+        .type-btn {
+            background: var(--surface-light);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: var(--font-size-sm);
+        }
+
+        .type-btn:hover {
+            background: var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .material-form-container {
+            background: var(--surface-light) !important;
+            padding: var(--space-md) !important;
+            border: 1px dashed var(--primary) !important;
+            margin-bottom: var(--space-lg);
+        }
+
+        .material-preview-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-sm);
+        }
+
+        .material-type-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-lighter);
+            border-radius: var(--radius-md);
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: var(--error);
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .btn-remove:hover {
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .upload-section,
+        .my-courses-section,
+        .earnings-section {
+            margin-bottom: var(--space-3xl);
+        }
+    </style>
+</body>
+
+</html>
