@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Faiom learnhub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Faiom learnhub</div>
+            <ul class="navbar-menu">
+                <li><a href="learner-dashboard.html" class="navbar-link">Dashboard</a></li>
+                <li><a href="#" class="navbar-link" id="userName">User</a></li>
+                <li><a href="#" class="navbar-link" onclick="LMS.logout()">Logout</a></li>
+            </ul>
+
+            <div class="navbar-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" onclick="LMS.toggleTheme()" id="themeToggle" title="Toggle Dark Mode"
+                    style="margin-right: 0.5rem;">
+                    <span id="themeIcon">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- Notification Bell -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" onclick="LMS.toggleNotifications()">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path
+                                d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+                        </svg>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="notification-dropdown">
+                        <div class="notification-item">
+                            <h4>Course Updated 📚</h4>
+                            <p>New content available for this course.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="course-detail-main">
+        <div class="container">
+            <!-- Course Header -->
+            <section class="course-header animate-slide-up">
+                <div class="course-header-content">
+                    <div class="course-header-text">
+                        <h1 id="courseTitle">Course Title</h1>
+                        <p class="course-instructor-info">
+                            <span>By <strong id="courseInstructor">Instructor</strong></span>
+                            <span class="separator">•</span>
+                            <span id="courseDuration">Duration</span>
+                            <span class="separator">•</span>
+                            <span id="courseLevel" class="badge badge-primary">Level</span>
+                        </p>
+                        <p id="courseDescription" class="course-description-text">Course description</p>
+
+                        <div class="course-meta-info">
+                            <div class="meta-item">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                    <path
+                                        d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                </svg>
+                                <span id="courseRating">4.8</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                    <path
+                                        d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                                    <path fill-rule="evenodd"
+                                        d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z" />
+                                    <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                                </svg>
+                                <span id="courseEnrolled">0 students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-header-sidebar">
+                        <div class="card course-sidebar-card">
+                            <img id="courseThumbnail" src="" alt="Course"
+                                style="width: 100%; border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+                            <div class="course-price-section">
+                                <div class="course-price" id="coursePrice">$0.00</div>
+                                <button class="btn btn-primary btn-lg" id="enrollButton" style="width: 100%;"
+                                    onclick="handleEnrollAction()">
+                                    Enroll Now
+                                </button>
+                            </div>
+
+                            <div class="course-includes" id="courseIncludes">
+                                <h4>This course includes:</h4>
+                                <ul>
+                                    <li>
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path
+                                                d="M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z" />
+                                            <path
+                                                d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm15 0a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
+                                        </svg>
+                                        <span id="videoCount">0 video lectures</span>
+                                    </li>
+                                    <li>
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path
+                                                d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z" />
+                                            <path
+                                                d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z" />
+                                        </svg>
+                                        <span id="textCount">0 reading materials</span>
+                                    </li>
+                                    <li>
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path
+                                                d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z" />
+                                            <path
+                                                d="M10.97 4.97a.75.75 0 0 1 1.071 1.05l-3.992 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.235.235 0 0 1 .02-.022z" />
+                                        </svg>
+                                        <span id="quizCount">0 quizzes</span>
+                                    </li>
+                                    <li>
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path
+                                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                        </svg>
+                                        <span>Certificate of completion</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Progress (for enrolled users) -->
+            <section class="course-progress-section" id="progressSection" style="display: none;">
+                <div class="card">
+                    <h3>Your Progress</h3>
+                    <div class="progress mt-md mb-md">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-secondary"><span id="progressPercent">0</span>% Complete</p>
+                </div>
+            </section>
+
+            <!-- Course Content/Materials -->
+            <section class="course-content-section">
+                <h2>Course Content</h2>
+                <div id="materialsContainer">
+                    <!-- Materials will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Certificate Section (for completed courses) -->
+            <section class="certificate-section" id="certificateSection" style="display: none;">
+                <div class="card text-center">
+                    <div class="certificate-icon">
+                        <svg width="64" height="64" fill="var(--accent)" viewBox="0 0 16 16">
+                            <path
+                                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                        </svg>
+                    </div>
+                    <h2>Congratulations! 🎉</h2>
+                    <p class="text-secondary">You've completed this course</p>
+                    <button class="btn btn-primary mt-lg" onclick="claimCertificate()">
+                        Claim Your Certificate
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Material Viewer Modal -->
+    <div class="modal-overlay" id="materialModal">
+        <div class="modal" style="max-width: 800px;">
+            <button class="modal-close" onclick="LMS.closeModal('materialModal')">&times;</button>
+            <div id="materialContent">
+                <!-- Material content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="components.js"></script>
+    <script>
+        let currentCourse = null;
+        let courseId = null;
+
+        // Initialize page
+        window.addEventListener('DOMContentLoaded', async () => {
+            // Check authentication
+            const isAuthenticated = await LMS.checkAuth();
+            if (!isAuthenticated || LMS.AppState.userRole !== 'learner') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadCourseDetails();
+        });
+
+        async function loadCourseDetails() {
+            // Get course ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            courseId = urlParams.get('id');
+
+            if (!courseId) {
+                window.location.href = 'learner-dashboard.html';
+                return;
+            }
+
+            currentCourse = await LMS.getCourseById(courseId);
+
+            if (!currentCourse) {
+                LMS.showToast('Course not found', 'error');
+                window.location.href = 'learner-dashboard.html';
+                return;
+            }
+
+            // Update user info
+            const user = LMS.AppState.currentUser;
+            document.getElementById('userName').textContent = user.name || user.username;
+
+            // Populate course details
+            document.getElementById('courseTitle').textContent = currentCourse.title;
+            document.getElementById('courseInstructor').textContent = currentCourse.instructorName || currentCourse.instructor;
+            document.getElementById('courseDuration').textContent = currentCourse.duration;
+            document.getElementById('courseLevel').textContent = currentCourse.level;
+            document.getElementById('courseDescription').textContent = currentCourse.description;
+            document.getElementById('courseRating').textContent = currentCourse.rating;
+            document.getElementById('courseEnrolled').textContent = `${(currentCourse.enrolled || 0).toLocaleString()} students`;
+            document.getElementById('coursePrice').textContent = LMS.formatCurrency(currentCourse.price);
+            document.getElementById('courseThumbnail').src = currentCourse.thumbnail;
+
+            // Count materials
+            const materials = currentCourse.materials || [];
+            const videos = materials.filter(m => m.type === 'video').length;
+            const texts = materials.filter(m => m.type === 'text').length;
+            const quizzes = materials.filter(m => m.type === 'mcq').length;
+
+            document.getElementById('videoCount').textContent = `${videos} video lectures`;
+            document.getElementById('textCount').textContent = `${texts} reading materials`;
+            document.getElementById('quizCount').textContent = `${quizzes} quizzes`;
+
+            // Check enrollment status
+            const isEnrolled = LMS.isEnrolled(courseId);
+
+            if (isEnrolled) {
+                document.getElementById('enrollButton').textContent = 'Continue Learning';
+                document.getElementById('enrollButton').classList.remove('btn-primary');
+                document.getElementById('enrollButton').classList.add('btn-secondary');
+                document.getElementById('progressSection').style.display = 'block';
+
+                // Load progress
+                const progress = currentCourse.progress || 0;
+                document.getElementById('progressBar').style.width = `${progress}%`;
+                document.getElementById('progressPercent').textContent = progress;
+
+                // Check if completed
+                if (progress === 100) {
+                    document.getElementById('certificateSection').style.display = 'block';
+                }
+            }
+
+            // Load materials
+            loadMaterials();
+        }
+
+        function loadMaterials() {
+            const materialsContainer = document.getElementById('materialsContainer');
+            const isEnrolled = LMS.isEnrolled(courseId);
+
+            materialsContainer.innerHTML = currentCourse.materials.map((material, index) => {
+                const materialEmoji = { video: '📹', audio: '🎙️', pdf: '📄', text: '✍️', mcq: '❓' };
+                if (isEnrolled) {
+                    return `
+                        <div class="material-item animate-slide-up" onclick="openMaterial('${material.type}', ${index})" style="animation-delay: ${index * 0.1}s">
+                            <div class="material-icon ${material.type}">
+                                <span>${materialEmoji[material.type] || '📎'}</span>
+                            </div>
+                            <div class="material-info">
+                                <h4>${material.title}</h4>
+                                <p class="text-tertiary">${material.type.toUpperCase()} ${material.duration ? `• ${material.duration}` : ''}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+            <div class="material-item locked">
+              <div class="material-icon ${material.type}">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                </svg>
+              </div>
+              <div class="material-info">
+                <h4>${material.title}</h4>
+                <p>🔒 Enroll to access</p>
+              </div>
+            </div>
+          `;
+                }
+            }).join('');
+        }
+
+        function handleEnrollAction() {
+            if (LMS.isEnrolled(courseId)) {
+                // Already enrolled, scroll to content
+                document.querySelector('.course-content-section').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Purchase course
+                window.location.href = `learner-dashboard.html`;
+            }
+        }
+
+        function openMaterial(type, index) {
+            const material = currentCourse.materials[index];
+            const modalContent = document.getElementById('materialContent');
+
+            let content = '';
+
+            switch (type) {
+                case 'video':
+                    content = `
+                        <h2>${material.title}</h2>
+                        <div class="video-container">
+                            <video controls class="course-video">
+                                <source src="${API_URL.replace('/api', '')}${material.url}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="material-actions mt-lg">
+                            <button class="btn btn-primary" onclick="markAsComplete(${index})">Mark as Complete</button>
+                        </div>
+                    `;
+                    break;
+                case 'audio':
+                    content = `
+                        <h2>${material.title}</h2>
+                        <div class="audio-container card">
+                            <audio controls class="course-audio">
+                                <source src="${API_URL.replace('/api', '')}${material.url}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                        <div class="material-actions mt-lg">
+                            <button class="btn btn-primary" onclick="markAsComplete(${index})">Mark as Complete</button>
+                        </div>
+                    `;
+                    break;
+                case 'pdf':
+                    content = `
+                        <h2>${material.title}</h2>
+                        <div class="pdf-container">
+                            <iframe src="${API_URL.replace('/api', '')}${material.url}" width="100%" height="500px"></iframe>
+                        </div>
+                        <div class="material-actions mt-lg">
+                            <a href="${API_URL.replace('/api', '')}${material.url}" download class="btn btn-ghost">Download PDF</a>
+                            <button class="btn btn-primary" onclick="markAsComplete(${index})">Mark as Complete</button>
+                        </div>
+                    `;
+                    break;
+                case 'text':
+                    content = `
+                        <h2>${material.title}</h2>
+                        <div class="text-content card">
+                            <div class="rich-text">${material.content || 'No content provided.'}</div>
+                        </div>
+                        <div class="material-actions mt-lg">
+                            <button class="btn btn-primary" onclick="markAsComplete(${index})">Mark as Complete</button>
+                        </div>
+                    `;
+                    break;
+                case 'mcq':
+                    content = `
+                        <h2>${material.title}</h2>
+                        <div class="quiz-content card">
+                            <p class="text-secondary mb-lg">Assessment Question (${material.questions || 1} questions)</p>
+                            <div class="quiz-placeholder">
+                                <h4>Sample Assessment Question:</h4>
+                                <p class="mb-lg">Based on the materials provided in this section, select the most accurate statement below:</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="a">
+                                        <span>The material covered industry-standard practices.</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="b">
+                                        <span>The material focused on theoretical concepts only.</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="c">
+                                        <span>The material was not relevant to the course goals.</span>
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary mt-lg" onclick="submitQuiz(${index})">Submit Quiz</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+
+            modalContent.innerHTML = content;
+            LMS.openModal('materialModal');
+        }
+
+        function markAsComplete(index) {
+            LMS.showToast('Material marked as complete!', 'success');
+            LMS.closeModal('materialModal');
+
+            // Update progress (simplified - in real app, track individual materials)
+            const newProgress = Math.min(100, ((index + 1) / currentCourse.materials.length) * 100);
+            currentCourse.progress = Math.round(newProgress);
+
+            document.getElementById('progressBar').style.width = `${currentCourse.progress}%`;
+            document.getElementById('progressPercent').textContent = currentCourse.progress;
+
+            if (currentCourse.progress === 100) {
+                document.getElementById('certificateSection').style.display = 'block';
+                LMS.showToast('Congratulations! You completed the course!', 'success');
+            }
+        }
+
+        function submitQuiz(index) {
+            LMS.showToast('Quiz submitted! Score: 100%', 'success');
+            markAsComplete(index);
+        }
+
+        async function claimCertificate() {
+            try {
+                const user = LMS.AppState.currentUser;
+                const result = await API.users.addCertificate({
+                    courseId: courseId,
+                    courseName: currentCourse.title,
+                    userName: user.name || user.username
+                });
+
+                if (result.success) {
+                    LMS.showToast('Certificate generated and saved successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'learner-dashboard.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.error('Failed to claim certificate:', error);
+                LMS.showToast('Failed to save certificate', 'error');
+            }
+        }
+    </script>
+
+    <style>
+        .course-detail-main {
+            padding: var(--space-2xl) 0;
+        }
+
+        .course-header {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .course-header-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--space-3xl);
+        }
+
+        .course-instructor-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            color: var(--text-secondary);
+        }
+
+        .separator {
+            color: var(--text-tertiary);
+        }
+
+        .course-description-text {
+            font-size: var(--font-size-lg);
+            line-height: 1.8;
+            margin-bottom: var(--space-xl);
+        }
+
+        .course-meta-info {
+            display: flex;
+            gap: var(--space-xl);
+        }
+
+        .course-sidebar-card {
+            position: sticky;
+            top: 100px;
+        }
+
+        .course-price-section {
+            padding-bottom: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .course-includes h4 {
+            font-size: var(--font-size-base);
+            margin-bottom: var(--space-md);
+        }
+
+        .course-includes ul {
+            list-style: none;
+        }
+
+        .course-includes li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            color: var(--text-secondary);
+        }
+
+        .course-progress-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .course-content-section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .material-item.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .material-item.locked:hover {
+            transform: none;
+        }
+
+        .video-placeholder,
+        .audio-placeholder,
+        .quiz-placeholder {
+            text-align: center;
+            padding: var(--space-3xl);
+            background: var(--surface-light);
+            border-radius: var(--radius-lg);
+        }
+
+        .text-content {
+            padding: var(--space-xl);
+            line-height: 1.8;
+        }
+
+        .quiz-options {
+            text-align: left;
+            max-width: 500px;
+            margin: var(--space-xl) auto;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--surface-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .quiz-option:hover {
+            background: var(--surface-lighter);
+        }
+
+        .course-video {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            background: #000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-audio {
+            width: 100%;
+            margin: var(--space-lg) 0;
+        }
+
+        .pdf-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: #f1f5f9;
+        }
+
+        .rich-text {
+            white-space: pre-wrap;
+            color: var(--text-primary);
+        }
+
+        .material-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-md);
+        }
+
+        .certificate-icon {
+            margin-bottom: var(--space-lg);
+        }
+
+        @media (max-width: 768px) {
+            .course-header-content {
+                grid-template-columns: 1fr;
+            }
+
+            .course-sidebar-card {
+                position: static;
+            }
+        }
+    </style>
+</body>
+</html>
